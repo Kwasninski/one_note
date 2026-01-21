@@ -3,17 +3,18 @@ from flask import Flask, redirect, render_template, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
 
 
-
+# flask, db init
 app = Flask(__name__)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///one_note.db'
 db = SQLAlchemy(app)
 
 
-
+# note db model
 class Note(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     content = db.Column(db.String(100), nullable=False)
+
 
     def to_dict(self):
         return{
@@ -21,13 +22,12 @@ class Note(db.Model):
             "content": self.content
         }
 
-
     def __repr__(self) -> str:
         return f"Note {self.id}"
 
-
 with app.app_context():
     db.create_all()
+
 
 @app.route("/")
 def root():
