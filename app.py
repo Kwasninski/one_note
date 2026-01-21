@@ -1,0 +1,84 @@
+from flask import Flask, redirect, render_template, request, jsonify
+
+from flask_sqlalchemy import SQLAlchemy
+
+
+
+app = Flask(__name__)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///one_note.db'
+db = SQLAlchemy(app)
+
+
+
+class Note(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    content = db.Column(db.String(100), nullable=False)
+
+    def to_dict(self):
+        return{
+            "id": self.id,
+            "content": self.content
+        }
+
+
+    def __repr__(self) -> str:
+        return f"Note {self.id}"
+
+
+with app.app_context():
+    db.create_all()
+
+@app.route("/")
+def root():
+    return "Hello world"
+
+# POST new note API
+@app.route("/api/notes", methods=["POST"])
+def api_create_note():
+    data = request.get_json()
+
+    if not data:
+        return jsonify({"message": "no request data"}), 400
+    
+    content = data.get('content')
+    if not content:
+        return jsonify({"message": "field 'content' is required"}), 400
+    
+    if not isinstance(content, str):
+        return jsonify({"message": "'content' field must be of type string"}), 400
+    
+    note = Note(content=content)
+
+    try:
+        db.session.add(note)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": e})
+    
+    return jsonify({"message": "Note added successfully"}), 201
+
+
+# GET all notes API
+@app.route("/api/notes", methods=["GET"])
+def api_get_all_notes():
+    notes = Note.query.all()
+
+    return jsonify({
+        "all_notes": [note.to_dict() for note in notes]
+    })
+
+
+
+# GET note by ID
+@app.route("/api/notes/<int:id>")
+def api_get_note_by_id(id):
+    note = Note.query.get_or_404(id)
+
+    return jsonify(note.to_dict())
+        
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
