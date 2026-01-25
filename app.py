@@ -62,7 +62,7 @@ def api_create_note():
 
 # GET all notes API
 @app.route("/api/notes", methods=["GET"])
-def api_get_all_notes():
+def api_get_all_notes() -> dict:
     notes = Note.query.all()
 
     return jsonify({
@@ -77,8 +77,29 @@ def api_get_note_by_id(id):
     note = Note.query.get_or_404(id)
 
     return jsonify(note.to_dict())
-        
 
+
+# DELETE note by ID
+@app.route("/api/notes/delete/<int:id>", methods=["DELETE"])
+def api_delete_note_by_id(id):
+    note_to_delete = Note.query.get_or_404(id)
+
+    try:
+        db.session.delete(note_to_delete)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": e})
+        
+    return jsonify({"message": "note successfully deleted"})
+
+
+
+# TODO - Replace note functionality
+
+# TODO - Timer for note functionality
+
+# TODO - 
 
 if __name__ == "__main__":
     app.run(debug=True)
