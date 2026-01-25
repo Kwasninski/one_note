@@ -94,6 +94,24 @@ def api_delete_note_by_id(id):
     return jsonify({"message": "note successfully deleted"})
 
 
+# PUT note by Id (update)
+
+@app.route("/api/notes/update/<int:id>", methods=["PUT"])
+def api_update_note_by_id(id):
+    note_to_update = Note.query.get_or_404(id)
+
+    data = request.get_json(id)
+
+    note_to_update.content = data['content']
+    try:
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": e})
+    
+    return jsonify({"message": f"note with Id: {note_to_update.id} updated succesfully"})
+
+
 
 # TODO - Replace note functionality
 
