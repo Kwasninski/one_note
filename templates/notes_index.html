@@ -1,0 +1,94 @@
+{% block head %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        height: 100vh; /* pełna wysokość ekranu */
+        display: flex;
+        justify-content: center;  /* centrowanie poziome */
+        align-items: center;      /* centrowanie pionowe */
+        background-color: #f4f4f4; /* opcjonalnie tło */
+        font-family: serif, Georgia, 'Times New Roman';
+    }
+    .content {
+        display: flex;
+        flex-direction: column;
+
+        text-align: center;
+        max-width: 800px;
+        padding: 40px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+    }
+    blockquote {
+        font-size: 1.4em;
+        font-style: italic;
+        margin: 30px 0;
+        padding: 20px;
+        border-left: 5px solid #ccc;
+        background-color: #f9f9f9;
+    }
+    p {
+        font-size: 1.3em;
+        font-weight: bold;
+    }
+    a {
+        align-self: flex-end;   /* prawo */
+        margin-top: 30px;       /* dół względem treści */
+
+        text-decoration: none;
+        color: #5b4b4b;
+        font-size: 1.2em;
+        font-weight: bold;
+        text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+
+
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+            box-sizing: border-box;
+        }
+}
+
+        .content {
+            width: 90vw;
+            padding: 24px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+        }
+
+        blockquote {
+            font-size: 1.2em;
+            padding: 16px;
+            margin: 20px 0;
+        }
+
+        p {
+            font-size: 1.1em;
+        }
+
+        a {
+            font-size: 1em;
+        }
+
+
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="content">
+    <!-- <h1>Stoic Quote of the Day 📜</h1> -->
+    <blockquote>{{ notes }}</blockquote>
+    <!-- <p>— {{ author }}</p> -->
+    <!-- <a href="/">Next quote</a> -->
+</div>
+{% endblock %}
