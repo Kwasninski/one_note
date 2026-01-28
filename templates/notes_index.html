@@ -82,6 +82,8 @@
 
 
 </style>
+
+
 {% endblock %}
 
 {% block body %}
@@ -90,5 +92,8 @@
     <blockquote>{{ notes.content }}</blockquote>
     <!-- <p>— {{ author }}</p> -->
     <!-- <a href="/">Next quote</a> -->
+    <a href="/notes/update/{{notes.id}}">dodaj nowa</a>
+</div>
+
 </div>
 {% endblock %}
